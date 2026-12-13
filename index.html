@@ -1,731 +1,382 @@
 <!DOCTYPE html>
-<html lang="fr-BE">
+<html lang="fr-BE" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <title>Altura &amp; Co — Services de nettoyage à Bruxelles &amp; Halle</title>
+<meta name="description" content="Altura &amp; Co — nettoyage résidentiel, bureaux, déménagement, vitres et grands nettoyages à Bruxelles, Halle et dans les principales villes belges. Devis gratuit via WhatsApp.">
+<link rel="canonical" href="https://alturaeco.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Altura &amp; Co — Services de nettoyage à Bruxelles &amp; Halle">
+<meta property="og:description" content="Une maison propre est une maison tranquille. Devis gratuit, réponse rapide.">
+<meta property="og:url" content="https://alturaeco.com/">
+<meta name="theme-color" content="#0a1f3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1f3d'/%3E%3Cpath d='M32 10 L50 50 H41 L32 27 L23 50 H14 Z' fill='%237fe3c3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600;1,9..144,800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Altura & Co","url":"https://alturaeco.com/","telephone":"+32472347274","email":"hello@alturaeco.com","areaServed":["Bruxelles","Halle","Anvers","Gand","Liège","Charleroi","Bruges"],"description":"Services de nettoyage résidentiel et professionnel en Belgique."}
+</script>
 <style>
-  :root{
-    --navy-deep:#0e2049;
-    --navy:#173463;
-    --navy-light:#2b5490;
-    --accent-blue:#a9d0f5;
-    --accent-blue-soft:#dcebfc;
-    --bg:#eef3fa;
-    --surface:#ffffff;
-    --text:#122040;
-    --text-muted:#5b6b83;
-    --border:#dbe4f0;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth; scroll-padding-top:calc(70px + env(safe-area-inset-top, 0px));}
-  :root{padding-bottom:env(safe-area-inset-bottom, 0px);}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3{
-    font-family:'Playfair Display', serif;
-    font-weight:700;
-    line-height:1.1;
-    margin:0;
-  }
-  p{margin:0;}
-  a{color:inherit;text-decoration:none;}
-  img,svg{display:block;max-width:100%;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
-  :focus-visible{outline:2px solid var(--accent-blue);outline-offset:3px;}
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-    .bubble{display:none;}
-  }
-
-  .navy-panel{
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.13'%3E%3Ccircle cx='30' cy='40' r='12'/%3E%3Ccircle cx='118' cy='24' r='6'/%3E%3Ccircle cx='96' cy='116' r='17'/%3E%3Ccircle cx='24' cy='138' r='5'/%3E%3Ccircle cx='160' cy='80' r='9'/%3E%3C/g%3E%3C/svg%3E"),
-      linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-light) 100%);
-  }
-
-  /* DECORATIVE CLEANING ILLUSTRATIONS */
-  .deco{position:absolute; z-index:0; pointer-events:none; color:#fff; opacity:.1; max-width:40vw;}
-  .deco svg{width:100%; height:auto;}
-  #services .deco, #zone .deco, #avis .deco{color:var(--navy); opacity:.07;}
-  .bubble{
-    position:absolute; bottom:-40px; z-index:0; border-radius:50%; pointer-events:none; opacity:0;
-    border:1.5px solid rgba(255,255,255,.4);
-    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.4), rgba(255,255,255,.04) 62%);
-    animation:rise linear infinite;
-  }
-  @keyframes rise{
-    0%{bottom:-40px; opacity:0;}
-    15%{opacity:.55;}
-    85%{opacity:.4;}
-    100%{bottom:100%; opacity:0;}
-  }
-  .wave{position:absolute; left:0; width:100%; height:48px; bottom:-1px; color:var(--bg); z-index:2;}
-  .wave.top{top:-1px; bottom:auto; transform:rotate(180deg);}
-
-  /* NAV */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:linear-gradient(150deg, var(--navy-deep), var(--navy));
-    border-bottom:1px solid rgba(255,255,255,0.12);
-    padding-top:env(safe-area-inset-top, 0px);
-  }
-  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:12px; flex-wrap:wrap;}
-  .logo-lockup{display:flex; align-items:center; gap:10px;}
-  .logo-icon{width:30px; height:30px; color:var(--accent-blue);}
-  .logo{
-    font-family:'Playfair Display', serif; font-weight:900;
-    font-size:22px; color:var(--accent-blue); letter-spacing:0.01em;
-  }
-  .logo .amp{color:#fff;}
-  .nav-links{display:flex; gap:28px; font-size:14.5px; color:rgba(255,255,255,0.8);}
-  .nav-links a{transition:color .15s;}
-  .nav-links a:hover{color:#fff;}
-  .lang-switch{display:flex; gap:5px; padding:4px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:100px;}
-  .lang-btn{
-    display:flex; align-items:center; gap:7px;
-    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600;
-    padding:6px 12px 6px 8px; border-radius:100px; border:1px solid transparent;
-    background:transparent; color:rgba(255,255,255,0.75); cursor:pointer; transition:all .15s;
-  }
-  .lang-btn svg{width:18px; height:13px; border-radius:2px; flex-shrink:0; box-shadow:0 0 0 1px rgba(0,0,0,0.15);}
-  .lang-btn:hover{background:rgba(255,255,255,0.12); color:#fff;}
-  .lang-btn.active{background:var(--accent-blue); color:var(--navy-deep);}
-
-  /* HERO */
-  .hero{padding:64px 0 112px;}
-  .hero-inner{display:grid; grid-template-columns:1.05fr 0.8fr; gap:56px; align-items:center;}
-  .hero-tagline{
-    font-family:'Playfair Display', serif; font-style:italic; font-weight:700;
-    font-size:19px; color:#fff; margin-bottom:20px;
-  }
-  .hero h1{font-size:clamp(36px, 4.6vw, 54px); max-width:14ch; color:#fff;}
-  .hero-sub{margin-top:20px; font-size:17px; color:rgba(255,255,255,0.82); max-width:44ch;}
-  .hero-ctas{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:13px 24px; font-size:15px; font-weight:600;
-    border-radius:3px; cursor:pointer; border:1px solid transparent;
-    transition:transform .15s, box-shadow .15s;
-  }
-  .btn-primary{background:var(--accent-blue); color:var(--navy-deep);}
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,0.25);}
-  .btn-ghost{border-color:rgba(255,255,255,0.4); color:#fff;}
-  .btn-ghost:hover{background:rgba(255,255,255,0.1);}
-  .hero-badges{display:flex; gap:22px; margin-top:40px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.18); flex-wrap:wrap;}
-  .badge{display:flex; align-items:center; gap:8px; font-size:14px; color:rgba(255,255,255,0.85);}
-  .badge svg{width:16px; height:16px; color:var(--accent-blue); flex-shrink:0;}
-
-  .hero-art{position:relative; display:flex; align-items:center; justify-content:center;}
-  .hero-icon{width:220px; height:220px; color:var(--accent-blue); opacity:0.95;}
-  .hero-icon .spark{ opacity:0; animation: pop .6s ease forwards 0.6s; transform-origin:center; }
-  @keyframes pop{ 0%{opacity:0; transform:scale(0.3);} 60%{opacity:1; transform:scale(1.2);} 100%{opacity:1; transform:scale(1);} }
-  .hero-icon .bld{ stroke-dasharray:400; stroke-dashoffset:400; animation:draw 1.4s ease forwards 0.2s; }
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-
-  /* SERVICES */
-  section{padding:80px 0; position:relative; overflow:hidden;}
-  .section-head{max-width:640px; margin-bottom:48px;}
-  .section-tag{font-size:14px; color:var(--navy-light); font-weight:600; margin-bottom:12px;}
-  .section-tag::before{content:"✦ "; color:var(--accent-blue);}
-  .section-head h2{font-size:clamp(28px,3.4vw,40px); color:var(--text);}
-  .section-head p{margin-top:14px; color:var(--text-muted); font-size:16.5px;}
-
-  .services-grid{
-    display:grid; grid-template-columns:1.3fr 1fr 1fr; grid-auto-rows:auto;
-    gap:1px; background:var(--border); border:1px solid var(--border);
-  }
-  .service{background:var(--surface); padding:32px; display:flex; flex-direction:column; gap:12px; transition:background .18s;}
-  .service:not(.featured):hover{background:#f6f9fd;}
-  .service.featured{grid-row:span 4; justify-content:flex-end; background:linear-gradient(150deg, var(--navy-deep), var(--navy-light)); color:#fff;}
-  .service.wide{grid-column:2 / -1;}
-  .service.featured .service-num, .service.featured p{color:rgba(255,255,255,0.75);}
-  .service.featured h3{color:#fff; font-size:28px;}
-  .service-num{font-size:13px; color:var(--text-muted); font-weight:600;}
-  .service h3{font-size:21px; font-weight:700; color:var(--text);}
-  .service p{color:var(--text-muted); font-size:15px;}
-  .s-icon{width:40px; height:40px; color:var(--navy-light);}
-  .service.featured .s-icon{width:64px; height:64px; color:var(--accent-blue);}
-
-  /* PROCESS */
-  .process{color:#fff; padding:112px 0;}
-  .process .section-tag{color:var(--accent-blue);}
-  .process .section-head h2{color:#fff;}
-  .process .section-head p{color:rgba(255,255,255,0.78);}
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:38px;}
-  .step{position:relative; padding-top:24px; border-top:2px solid rgba(255,255,255,0.25);}
-  .step-index{font-family:'Playfair Display', serif; font-size:42px; color:var(--accent-blue); display:block; margin-bottom:10px;}
-  .step h3{font-size:19px; font-weight:700; font-family:'Inter',sans-serif; margin-bottom:8px; color:#fff;}
-  .step p{color:rgba(255,255,255,0.75); font-size:15px;}
-
-  /* COVERAGE */
-  .coverage-inner{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
-  .city-list{display:flex; flex-wrap:wrap; gap:10px;}
-  .city-pill{border:1px solid var(--border); padding:9px 16px; border-radius:100px; font-size:14px; background:var(--surface); color:var(--navy);}
-
-  /* TESTIMONIALS */
-  .testimonials-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
-  .testimonial{background:var(--surface); border:1px solid var(--border); padding:32px; border-radius:4px; position:relative; overflow:hidden;}
-  .testimonial::before{
-    content:"”"; position:absolute; top:-16px; right:18px;
-    font-family:'Playfair Display', serif; font-size:100px; color:var(--accent-blue-soft); line-height:1; pointer-events:none;
-  }
-  .testimonial p.quote{font-size:18px; font-family:'Playfair Display', serif; font-weight:700; line-height:1.4; position:relative; color:var(--text);}
-  .testimonial .who{margin-top:18px; font-size:14px; color:var(--text-muted); position:relative;}
-
-  /* CONTACT */
-  .contact-inner{
-    background:linear-gradient(150deg, var(--navy-deep), var(--navy) 60%, var(--navy-light));
-    color:#fff; border-radius:6px; padding:52px;
-    display:grid; grid-template-columns:1fr 1fr; gap:48px;
-    box-shadow:0 24px 60px rgba(14,32,73,0.28); position:relative; overflow:hidden;
-  }
-  .contact-inner > div{position:relative; z-index:1;}
-  .contact-inner h2{color:#fff; font-size:clamp(26px,3.2vw,36px);}
-  .contact-inner > div > p{color:rgba(255,255,255,0.8); margin-top:12px; font-size:15.5px; max-width:38ch;}
-  .contact-detail{margin-top:26px; font-size:15px; display:flex; flex-direction:column; gap:12px;}
-  .contact-detail div{display:flex; align-items:center; gap:10px; color:rgba(255,255,255,0.92);}
-  .contact-detail svg{width:18px; height:18px; color:var(--accent-blue); flex-shrink:0;}
-  .signature{margin-top:30px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.2);}
-  .signature .script{font-family:'Caveat',cursive; font-size:34px; color:var(--accent-blue); line-height:1;}
-  .signature .name{font-size:13px; color:rgba(255,255,255,0.7); margin-top:2px;}
-  .btn-light{background:#fff; color:var(--navy-deep); align-self:flex-start;}
-  .btn-light:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.25);}
-  .contact-detail a{color:inherit; text-decoration:none; transition:opacity .15s;}
-  .contact-detail a:hover{opacity:0.75; text-decoration:underline;}
-  .whatsapp-cta{display:flex; flex-direction:column; gap:20px; justify-content:center; height:100%;}
-  .whatsapp-cta p{color:rgba(255,255,255,0.82); font-size:16px; max-width:34ch;}
-  .cta-buttons{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
-  .btn-whatsapp{background:#25D366; color:#06341d;}
-  .btn-whatsapp:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(37,211,102,0.35);}
-  .btn-call{border:1px solid rgba(255,255,255,0.4); color:#fff;}
-  .btn-call:hover{background:rgba(255,255,255,0.1); transform:translateY(-2px);}
-
-  /* FOOTER */
-  footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom, 0px)); background:var(--navy-deep);}
-  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
-  .footer-inner .logo-lockup .logo{font-size:18px;}
-  .footer-inner .logo-icon{width:22px; height:22px;}
-  .footer-note{font-size:13px; color:rgba(255,255,255,0.6);}
-  .footer-credit{margin-top:14px; display:flex; justify-content:flex-end; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; color:rgba(255,255,255,0.6);}
-  .footer-credit strong{color:var(--accent-blue); font-weight:600;}
-  .footer-credit a{color:rgba(255,255,255,0.85); transition:color .15s;}
-  .footer-credit a:hover{color:#fff; text-decoration:underline;}
-  .footer-credit .dot{opacity:.5;}
-  @media (max-width: 860px){ .footer-credit{justify-content:flex-start;} }
-
-  @media (max-width: 860px){
-    .hero-inner{grid-template-columns:1fr; padding-top:16px;}
-    .hero-art{order:-1;}
-    .hero-icon{width:150px; height:150px;}
-    .services-grid{grid-template-columns:1fr;}
-    .service.featured{grid-row:auto;}
-    .service.wide{grid-column:auto;}
-    .steps{grid-template-columns:1fr; gap:28px;}
-    .coverage-inner{grid-template-columns:1fr;}
-    .testimonials-grid{grid-template-columns:1fr;}
-    .contact-inner{grid-template-columns:1fr; padding:32px;}
-    .whatsapp-cta{height:auto;}
-    .nav-links{display:none;}
-  }
-
-  @media (max-width: 480px){
-    .wrap{padding:0 18px;}
-    nav{padding:12px 0;}
-    .logo{font-size:18px;}
-    .logo-icon{width:24px; height:24px;}
-    .lang-switch{gap:3px; padding:3px;}
-    .lang-btn{padding:7px 8px; gap:0;}
-    .lang-btn svg{width:22px; height:16px;}
-    .lang-code{display:none;}
-    .hero{padding:40px 0 80px;}
-    .hero-ctas{gap:10px;}
-    .btn{padding:12px 18px; font-size:14px;}
-    .hero-badges{gap:14px 20px;}
-    section{padding:56px 0;}
-    .process{padding:88px 0;}
-    .contact-inner{padding:24px;}
-    .cta-buttons{gap:10px;}
-  }
+:root{--navy:#0a1f3d;--navy2:#12315e;--ink:#10233f;--muted:#52657d;--bg:#f3f7fb;--card:#fff;--line:#dbe6f2;--aqua:#1fb6cf;--mint:#35d6a4;--gold:#f2b64f;--wa:#1faa55;--radius:22px;--shadow:0 24px 60px -24px rgba(10,31,61,.35);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint);color:var(--navy)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;transition:top .3s}
+.skip:focus{top:16px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;color:var(--navy)}
+h2 em,h1 em{font-style:italic;background:linear-gradient(92deg,var(--aqua),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0b7f96;background:#e2f5f8;border:1px solid #bfe9f0;padding:7px 14px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(53,214,164,.25)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:640px}
+section{padding:clamp(72px,10vw,120px) 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:52px}
+.sec-head .lead{margin-top:16px}
+#progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--aqua),var(--mint),var(--gold));z-index:120}
+header{position:fixed;inset:0 0 auto;z-index:110;transition:.35s var(--ease)}
+header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 40px -18px rgba(10,31,61,.35)}
+.nav{display:flex;align-items:center;gap:22px;padding:16px 0;transition:.35s}
+header.scrolled .nav{padding:10px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-family:Fraunces,serif;font-weight:800;font-size:1.35rem;white-space:nowrap}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--navy2),var(--navy));display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(10,31,61,.6);transition:transform .5s var(--ease)}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#0b7f96}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 13px;border-radius:999px;position:relative;transition:.25s}
+.nav-links a:hover,.nav-links a.active{background:#e6f2f7;color:var(--navy)}
+.langs{display:flex;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.langs button{border:0;background:transparent;font:inherit;font-size:.8rem;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--muted);transition:.25s}
+.langs button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 6px 14px -6px rgba(10,31,61,.7)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;font-size:1rem;padding:15px 26px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s,background .3s;position:relative;overflow:hidden}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:linear-gradient(135deg,#25c05e,var(--wa));color:#fff;box-shadow:0 18px 34px -14px rgba(31,170,85,.75)}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 24px 40px -14px rgba(31,170,85,.85)}
+.btn-ghost{background:rgba(255,255,255,.8);color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--aqua)}
+.btn-nav{padding:11px 20px;font-size:.93rem}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center;color:var(--navy)}
+.burger svg{width:24px;height:24px}
+.mobile-menu{display:none;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:14px 4% 22px}
+.mobile-menu.open{display:block;animation:drop .35s var(--ease)}
+.mobile-menu a{display:block;padding:13px 8px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.hero{padding:168px 0 90px;overflow:hidden;background:radial-gradient(900px 520px at 88% -10%,#c9f2e4 0,transparent 60%),radial-gradient(820px 520px at -12% 8%,#cfe9fb 0,transparent 58%),linear-gradient(180deg,#eef6fc,var(--bg))}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(18,49,94,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(18,49,94,.05) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(75% 65% at 50% 32%,#000,transparent)}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.blob.a{width:420px;height:420px;background:#8fe8d2;top:-140px;right:6%}
+.blob.b{width:340px;height:340px;background:#9fd8f5;bottom:-160px;left:-60px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,36px) scale(1.12)}}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(160,225,245,.25) 55%,rgba(31,182,207,.18));border:1px solid rgba(255,255,255,.8);pointer-events:none;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(24px);opacity:0}18%{opacity:.9}to{transform:translateY(-130px);opacity:0}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.7rem,6.2vw,4.6rem);font-weight:800;color:var(--navy);margin:24px 0 20px}
+.hero .lead{font-size:1.16rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 30px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.82);border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--navy)}
+.chips svg{width:16px;height:16px;color:#0b9d6e}
+.stats{display:flex;gap:38px;margin-top:42px;flex-wrap:wrap}
+.stat b{font-family:Fraunces,serif;font-size:2rem;color:var(--navy);display:block;line-height:1}
+.stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+.hero-visual{position:relative;perspective:1100px}
+.scene{background:linear-gradient(160deg,#fdfefe,#e8f4fb 55%,#d9eef7);border:1px solid rgba(255,255,255,.9);border-radius:34px;box-shadow:var(--shadow);padding:30px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 62%);transform:translateX(-120%);animation:shine 5.5s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.window{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{height:150px;border-radius:20px;background:linear-gradient(160deg,#bfe6f7,#e9fbff 55%,#cdeede);border:6px solid #fff;box-shadow:inset 0 0 0 1px var(--line),0 14px 28px -18px rgba(10,31,61,.45);position:relative;overflow:hidden}
+.pane::before{content:"";position:absolute;width:170%;height:44px;background:rgba(255,255,255,.65);transform:rotate(-24deg);top:26px;left:-35%}
+.pane.sun{background:radial-gradient(circle at 72% 26%,#ffe9ad 0 34px,rgba(255,233,173,.35) 58px,transparent 80px),linear-gradient(160deg,#bfe6f7,#eafff6)}
+.scene-row{display:flex;gap:14px;margin-top:16px}
+.mini-card{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 16px 30px -22px rgba(10,31,61,.5)}
+.mini-card b{color:var(--navy);display:block;font-size:.95rem}
+.mini-card span{color:var(--muted);font-size:.84rem}
+.check-list{list-style:none;margin-top:8px}
+.check-list li{display:flex;gap:8px;align-items:center;font-size:.88rem;font-weight:600;color:var(--ink);padding:3px 0}
+.check-list svg{width:16px;height:16px;color:#0b9d6e;flex:none}
+.float-badge{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px 17px;display:flex;gap:11px;align-items:center;animation:floaty 5s ease-in-out infinite}
+.float-badge .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#e6f8f0;color:#0b9d6e}
+.float-badge .ic svg{width:21px;height:21px}
+.float-badge b{display:block;color:var(--navy);font-size:.92rem;line-height:1.25}
+.float-badge span{font-size:.8rem;color:var(--muted)}
+.fb1{top:-24px;left:-26px}.fb2{bottom:-26px;right:-14px;animation-delay:-2.5s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.marquee{background:var(--navy);color:#dcebfb;overflow:hidden;padding:17px 0;transform:rotate(-1.1deg) scale(1.03);box-shadow:0 24px 44px -26px rgba(10,31,61,.8)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;font-family:Fraunces,serif;font-size:1.12rem;font-weight:600;white-space:nowrap}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:flex;align-items:center;gap:44px}
+.marquee-track i{color:var(--mint);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--aqua),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-9px);box-shadow:var(--shadow);border-color:#bfe3ee}
+.card:hover::before{transform:scaleX(1)}
+.card .num{position:absolute;top:18px;right:22px;font-family:Fraunces,serif;font-weight:800;color:#e3edf6;font-size:1.7rem;transition:color .4s}
+.card:hover .num{color:#bfe9dc}
+.card .ic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#e2f5f8,#e6f8f0);color:#0b7f96;margin-bottom:20px;transition:transform .45s var(--ease)}
+.card:hover .ic{transform:rotate(-7deg) scale(1.09)}
+.card .ic svg{width:27px;height:27px}
+.card h3{font-size:1.28rem;color:var(--navy);margin-bottom:9px}
+.card p{color:var(--muted);font-size:.94rem}
+.card .go{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-weight:700;font-size:.9rem;color:#0b7f96;text-decoration:none}
+.card .go svg{width:16px;height:16px;transition:transform .3s}
+.card .go:hover svg{transform:translateX(4px)}
+.dark{background:radial-gradient(800px 460px at 92% 0,rgba(31,182,207,.28),transparent 60%),radial-gradient(700px 460px at 0 100%,rgba(53,214,164,.2),transparent 60%),linear-gradient(160deg,var(--navy2),var(--navy));color:#e8f1fb;overflow:hidden}
+.dark h2{color:#fff}.dark .lead{color:#b9cadd}
+.dark .eyebrow{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#9fe8d2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,rgba(159,232,210,.55),rgba(159,232,210,.55),transparent)}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:30px 25px;backdrop-filter:blur(8px);transition:transform .45s var(--ease),background .45s;position:relative}
+.step:hover{transform:translateY(-8px);background:rgba(255,255,255,.11)}
+.step .n{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.6rem;font-weight:800;color:var(--navy);background:linear-gradient(145deg,#a7ecdc,#7fd8f2);box-shadow:0 16px 30px -12px rgba(53,214,164,.8);margin-bottom:22px;position:relative;z-index:1}
+.step h3{color:#fff;font-size:1.3rem;margin-bottom:9px}
+.step p{color:#b9cadd;font-size:.94rem}
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.cities{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.city{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);padding:12px 20px;border-radius:999px;font-weight:700;color:var(--navy);transition:.3s var(--ease);cursor:default}
+.city svg{width:16px;height:16px;color:var(--aqua)}
+.city:hover{transform:translateY(-4px) scale(1.04);border-color:var(--mint);box-shadow:0 16px 28px -18px rgba(10,31,61,.55)}
+.city.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.map-panel{background:linear-gradient(160deg,#e8f4fb,#e2f7ef);border:1px solid var(--line);border-radius:32px;min-height:380px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.map-panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(18,49,94,.2) 1.6px,transparent 1.7px);background-size:24px 24px}
+.map-panel svg.route{position:absolute;inset:0;width:100%;height:100%}
+.route path{stroke:var(--aqua);stroke-width:3;fill:none;stroke-dasharray:9 9;stroke-linecap:round;animation:dash 22s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-720}}
+.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;animation:floaty 5s ease-in-out infinite}
+.pin .dot{width:20px;height:20px;margin:auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(145deg,var(--aqua),var(--mint));border:3px solid #fff;box-shadow:0 10px 18px -8px rgba(10,31,61,.7)}
+.pin b{display:block;margin-top:5px;background:#fff;border:1px solid var(--line);padding:3px 11px;border-radius:999px;font-size:.8rem;color:var(--navy);box-shadow:0 8px 16px -10px rgba(10,31,61,.6)}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.avis{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;position:relative;transition:transform .45s var(--ease),box-shadow .45s}
+.avis:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:var(--shadow)}
+.avis .q{font-family:Fraunces,serif;font-size:4.4rem;line-height:.6;color:#bfe9dc;display:block;margin-bottom:18px}
+.avis p{font-size:1.05rem;color:var(--ink)}
+.avis footer{margin-top:24px;display:flex;align-items:center;gap:13px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--navy2),var(--aqua))}
+.avis b{color:var(--navy);display:block;line-height:1.3}
+.avis span{color:var(--muted);font-size:.86rem}
+.faq{max-width:820px;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:13px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.faq-item.open{border-color:#a9dfd2;box-shadow:0 18px 34px -26px rgba(10,31,61,.55)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;font:inherit;font-weight:700;color:var(--navy);text-align:left;padding:21px 24px;cursor:pointer;font-size:1.02rem}
+.faq-q svg{width:21px;height:21px;flex:none;color:#0b7f96;transition:transform .4s var(--ease)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.faq-a p{padding:0 24px 23px;color:var(--muted)}
+.quote{background:radial-gradient(760px 420px at 100% 0,rgba(53,214,164,.35),transparent 60%),linear-gradient(150deg,var(--navy2),var(--navy));border-radius:36px;padding:clamp(36px,6vw,64px);color:#e8f1fb;display:grid;grid-template-columns:1fr 1fr;gap:52px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.quote h2{color:#fff}.quote .lead{color:#b9cadd;margin-top:15px}
+.contact-lines{margin-top:32px;display:grid;gap:14px}
+.contact-lines a{display:flex;align-items:center;gap:15px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:16px 19px;border-radius:17px;transition:.3s var(--ease)}
+.contact-lines a:hover{background:rgba(255,255,255,.16);transform:translateX(6px)}
+.contact-lines .ic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.contact-lines svg{width:21px;height:21px}
+.contact-lines small{display:block;color:#a9bfd8;font-weight:600;font-size:.8rem}
+form.quote-form{background:#fff;border-radius:26px;padding:32px;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.quote-form h3{font-size:1.45rem;color:var(--navy);margin-bottom:6px}
+.quote-form>p{color:var(--muted);font-size:.93rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:7px}
+.field input,.field select{width:100%;font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#f8fbfd;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(31,182,207,.16)}
+.quote-form .btn{width:100%;justify-content:center}
+.form-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:13px}
+footer.site{background:var(--navy);color:#a9bfd8;padding:52px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+.foot .logo{color:#fff}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot nav a{color:#dcebfb;text-decoration:none;font-weight:600;font-size:.93rem}
+.foot nav a:hover{color:var(--mint)}
+.foot-bottom{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem}
+.foot-bottom strong{color:#9fe8d2}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:105;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#25c05e,var(--wa));color:#fff;display:grid;place-items:center;box-shadow:0 20px 38px -14px rgba(31,170,85,.9);transition:transform .35s var(--ease)}
+.wa-float:hover{transform:translateY(-5px) scale(1.06)}
+.wa-float svg{width:29px;height:29px}
+.wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,192,94,.55);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.86);opacity:1}to{transform:scale(1.22);opacity:0}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){.services-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}.hero-grid,.zone-grid,.quote{grid-template-columns:1fr}.hero-visual{max-width:560px}.nav-links{display:none}.burger{display:grid}.btn-nav{display:none}}
+@media(max-width:640px){.services-grid,.steps,.avis-grid{grid-template-columns:1fr}.hero{padding-top:132px}.pane{height:112px}.scene{padding:20px}.fb1{left:2px;top:-20px}.fb2{right:2px;bottom:-22px}.langs button{padding:6px 7px}.logo{font-size:1.14rem}.logo small{display:none}.stats{gap:24px}.marquee{transform:rotate(-1.4deg) scale(1.05)}section{padding:66px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-spray" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="46" width="32" height="44" rx="7"/><path d="M42 46V34h16v12M42 34V24h20l6 6v4H58M68 28h8"/><path d="M40 62h20M40 72h20"/><circle cx="84" cy="22" r="2.4"/><circle cx="90" cy="32" r="1.8"/><circle cx="80" cy="36" r="1.8"/></g></symbol>
-    <symbol id="i-bucket" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 46h56l-7 44H29z"/><path d="M26 46q24-26 48 0"/><path d="M30 62h40"/><circle cx="40" cy="26" r="5"/><circle cx="56" cy="16" r="3"/><circle cx="68" cy="28" r="4"/></g></symbol>
-    <symbol id="i-person" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="18" r="8"/><path d="M27 40q11-9 22 0l3 28H24z"/><path d="M31 68l-1 24M45 68l1 24"/><path d="M28 42l-8 16M50 42l15 12"/><path d="M72 20L60 84"/><path d="M52 86h20l4 6H50z"/><path d="M6 94h88"/></g></symbol>
-    <symbol id="i-sponge" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="36" width="68" height="34" rx="9" transform="rotate(-12 50 53)"/><circle cx="34" cy="52" r="2.6"/><circle cx="52" cy="48" r="2.6"/><circle cx="68" cy="52" r="2.6"/><circle cx="46" cy="62" r="2.6"/><circle cx="78" cy="24" r="6"/><circle cx="90" cy="14" r="3"/></g></symbol>
-    <symbol id="i-squeegee" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="26" width="72" height="14" rx="3"/><rect x="44" y="40" width="12" height="48" rx="5"/><path d="M26 56q6 6 12 0M62 60q6 6 12 0"/></g></symbol>
-    <symbol id="i-bubble" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="50" cy="50" r="34"/><path d="M30 44a22 22 0 0 1 14-14"/></g></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 100 100"><path d="M50 6L58 38L90 50L58 62L50 94L42 62L10 50L42 38Z" fill="currentColor"/></symbol>
-    <symbol id="i-drop" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8C50 8 22 44 22 62a28 28 0 0 0 56 0C78 44 50 8 50 8Z"/><path d="M36 64a14 14 0 0 0 12 14"/></g></symbol>
-    <symbol id="i-hammer" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="18" width="56" height="18" rx="3"/><rect x="40" y="36" width="12" height="54" rx="4"/></g></symbol>
-    <symbol id="i-bld" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 90V46h20v44M32 90V18h20v72M52 90V34h20v56M8 90h84"/></g></symbol>
-  </defs>
-</svg>
-
-<header>
-  <div class="wrap">
-    <nav>
-      <div class="logo-lockup">
-        <svg class="logo-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10 52 V26 H20 V52" fill="none" stroke="currentColor" stroke-width="2.6"/>
-          <path d="M20 52 V14 H30 V52" fill="none" stroke="currentColor" stroke-width="2.6"/>
-          <path d="M30 52 V22 H40 V52" fill="none" stroke="currentColor" stroke-width="2.6"/>
-          <path d="M46 8 L48 13 L53 15 L48 17 L46 22 L44 17 L39 15 L44 13 Z" fill="currentColor"/>
-        </svg>
-        <span class="logo">ALTURA <span class="amp">&amp;</span> CO</span>
-      </div>
-      <div class="nav-links">
-        <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="#processus" data-i18n="nav.process">Fonctionnement</a>
-        <a href="#zone" data-i18n="nav.coverage">Zone couverte</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Langue">
-        <button class="lang-btn" data-lang="fr" aria-label="Français">
-          <svg viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#0055a4"/><rect x="13.3" width="6.7" height="14" fill="#ef4135"/></svg>
-          <span class="lang-code">FR</span>
-        </button>
-        <button class="lang-btn" data-lang="nl" aria-label="Nederlands">
-          <svg viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect y="0" width="20" height="4.67" fill="#ae1c28"/><rect y="4.67" width="20" height="4.67" fill="#fff"/><rect y="9.34" width="20" height="4.66" fill="#21468b"/></svg>
-          <span class="lang-code">NL</span>
-        </button>
-        <button class="lang-btn" data-lang="en" aria-label="English">
-          <svg viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg">
-            <rect width="20" height="14" fill="#00247d"/>
-            <polygon points="0,0 20,14 20,10.6 5,0" fill="#fff"/>
-            <polygon points="0,14 20,0 20,3.4 5,14" fill="#fff"/>
-            <polygon points="0,0 20,14 20,12.6 3,0" fill="#cf142b"/>
-            <polygon points="0,14 20,0 20,1.4 3,14" fill="#cf142b"/>
-            <rect x="8" width="4" height="14" fill="#fff"/>
-            <rect y="5" width="20" height="4" fill="#fff"/>
-            <rect x="8.6" width="2.8" height="14" fill="#cf142b"/>
-            <rect y="5.6" width="20" height="2.8" fill="#cf142b"/>
-          </svg>
-          <span class="lang-code">EN</span>
-        </button>
-        <button class="lang-btn" data-lang="pt" aria-label="Português">
-          <svg viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="14" fill="#169b62"/><polygon points="10,2 18.2,7 10,12 1.8,7" fill="#f6c645"/><circle cx="10" cy="7" r="3.1" fill="#1c3f94"/></svg>
-          <span class="lang-code">PT</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero navy-panel">
-    <div class="wrap hero-inner">
-      <div>
-        <div class="hero-tagline" data-i18n="hero.tagline">Services de nettoyage</div>
-        <h1 data-i18n="hero.title">Une maison propre est une maison apaisée</h1>
-        <p class="hero-sub" data-i18n="hero.sub">Une équipe soignée et fiable pour l'entretien de votre maison, bureau ou chantier — dans toute la Région de Bruxelles et à Halle.</p>
-        <div class="hero-ctas">
-          <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Demander un devis</a>
-          <a href="#services" class="btn btn-ghost" data-i18n="hero.cta2">Voir les services</a>
-        </div>
-        <div class="hero-badges">
-          <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.badge1">Devis gratuit</span></div>
-          <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.badge2">Équipe soignée</span></div>
-          <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.badge3">Bruxelles et Halle</span></div>
-        </div>
-      </div>
-      <div class="hero-art">
-        <svg class="hero-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path class="bld" d="M10 52 V26 H20 V52" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path class="bld" d="M20 52 V14 H30 V52" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path class="bld" d="M30 52 V22 H40 V52" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path class="spark" d="M46 8 L48 13 L53 15 L48 17 L46 22 L44 17 L39 15 L44 13 Z" fill="currentColor"/>
-        </svg>
-      </div>
-    </div>
-    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C240 0 480 60 720 30S1200 4 1440 30V60H0Z" fill="currentColor"/></svg>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-tag" data-i18n="services.tag">Services</div>
-        <h2 data-i18n="services.title">Chaque lieu a sa propre routine de nettoyage</h2>
-        <p data-i18n="services.sub">Un plan adapté pour les maisons, bureaux et chantiers — fréquence modifiable à tout moment.</p>
-      </div>
-      <div class="services-grid">
-        <div class="service featured">
-          <div class="service-num">01</div>
-          <h3 data-i18n="services.s1.title">Nettoyage de maisons</h3>
-          <p data-i18n="services.s1.text">Passages hebdomadaires, bimensuels ou ponctuels, avec la même équipe autant que possible.</p>
-        </div>
-        <div class="service">
-          <div class="service-num">02</div>
-          <h3 data-i18n="services.s2.title">Nettoyage de vitres</h3>
-          <p data-i18n="services.s2.text">Fenêtres, façades et vitrines, intérieur et extérieur, sans traces.</p>
-        </div>
-        <div class="service">
-          <div class="service-num">03</div>
-          <h3 data-i18n="services.s3.title">Nettoyage de bureaux</h3>
-          <p data-i18n="services.s3.text">Interventions en dehors des heures de bureau pour ne pas gêner votre équipe.</p>
-        </div>
-        <div class="service">
-          <div class="service-num">04</div>
-          <h3 data-i18n="services.s4.title">Rénovation de maisons</h3>
-          <p data-i18n="services.s4.text">Remise en état complète après travaux de rénovation, prête à être habitée.</p>
-        </div>
-        <div class="service">
-          <div class="service-num">05</div>
-          <h3 data-i18n="services.s5.title">Grand nettoyage après travaux</h3>
-          <p data-i18n="services.s5.text">Élimination des poussières fines, résidus de peinture et de colle avant la remise des clés.</p>
-        </div>
-        <div class="service">
-          <div class="service-num">06</div>
-          <h3 data-i18n="services.s8.title">Nettoyage après sinistre</h3>
-          <p data-i18n="services.s8.text">Remise en état après incendie, dégât des eaux ou inondation : suie, humidité, odeurs et résidus traités avec soin.</p>
-        </div>
-        <div class="service">
-          <div class="service-num">07</div>
-          <h3 data-i18n="services.s6.title">Rénovation</h3>
-          <p data-i18n="services.s6.text">Travaux de rénovation intérieure et extérieure, du gros œuvre à la finition, réalisés par des équipes de confiance.</p>
-        </div>
-        <div class="service wide">
-          <div class="service-num">08</div>
-          <h3 data-i18n="services.s7.title">Construction</h3>
-          <p data-i18n="services.s7.text">Petits et grands travaux de construction et de transformation, suivis de bout en bout.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="process navy-panel" id="processus">
-    <svg class="wave top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C240 0 480 60 720 30S1200 4 1440 30V60H0Z" fill="currentColor"/></svg>
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-tag" data-i18n="process.tag">Fonctionnement</div>
-        <h2 data-i18n="process.title">De la demande à votre porte, en trois étapes</h2>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-index">1</span>
-          <h3 data-i18n="process.p1.title">Vous décrivez le lieu</h3>
-          <p data-i18n="process.p1.text">Indiquez la surface, la fréquence souhaitée et toute demande particulière.</p>
-        </div>
-        <div class="step">
-          <span class="step-index">2</span>
-          <h3 data-i18n="process.p2.title">Nous fixons la date et l'équipe</h3>
-          <p data-i18n="process.p2.text">Vous recevez le devis et choisissez l'horaire qui vous convient.</p>
-        </div>
-        <div class="step">
-          <span class="step-index">3</span>
-          <h3 data-i18n="process.p3.title">L'équipe arrive et s'occupe du reste</h3>
-          <p data-i18n="process.p3.text">Produits et matériel inclus. Vous n'avez qu'à vérifier le résultat.</p>
-        </div>
-      </div>
-    </div>
-    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C240 0 480 60 720 30S1200 4 1440 30V60H0Z" fill="currentColor"/></svg>
-  </section>
-
-  <section id="zone">
-    <div class="wrap coverage-inner">
-      <div>
-        <div class="section-tag" data-i18n="coverage.tag">Zone couverte</div>
-        <h2 data-i18n="coverage.title">Présents dans les principales villes belges</h2>
-        <p style="margin-top:14px; color:var(--text-muted); font-size:16px;" data-i18n="coverage.sub">Si votre ville n'est pas dans la liste, écrivez-nous — nous élargissons régulièrement les tournées de nos équipes.</p>
-      </div>
-      <div class="city-list">
-        <span class="city-pill" data-i18n="city.1">Bruxelles (toute la Région)</span>
-        <span class="city-pill" data-i18n="city.2">Halle</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="avis">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-tag" data-i18n="testi.tag">Témoignages</div>
-        <h2 data-i18n="testi.title">Ce que disent nos clients</h2>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial">
-          <p class="quote" data-i18n="testi.q1">« La même équipe vient tous les jeudis depuis huit mois. Je n'ai plus rien à expliquer. »</p>
-          <div class="who" data-i18n="testi.a1">Sophie M. — Ixelles, Bruxelles</div>
-        </div>
-        <div class="testimonial">
-          <p class="quote" data-i18n="testi.q2">« Nous avons fait nettoyer tout le bureau et le devis est arrivé le jour même. »</p>
-          <div class="who" data-i18n="testi.a2">Tom V. — Anvers</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-inner">
-        <div>
-          <h2 data-i18n="contact.title">Planifions votre premier nettoyage</h2>
-          <p data-i18n="contact.sub">Réponse rapide, avec un devis sans engagement.</p>
-          <div class="contact-detail">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg> <a href="mailto:altura.eco@gmail.com">altura.eco@gmail.com</a></div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg> <a href="tel:+32472430321">+32 472 43 03 21</a></div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h4M15 12h4M5 16h14"/></svg> <span data-i18n="contact.vat">N° TVA : 1029 425 564</span></div>
-          </div>
-          <div class="signature">
-            <div class="script">Leiliane</div>
-            <div class="name">Dos Passos Pereira</div>
-          </div>
-        </div>
-        <div class="whatsapp-cta">
-          <p data-i18n="whatsapp.text">Écrivez-nous sur WhatsApp ou appelez-nous directement — comme vous préférez.</p>
-          <div class="cta-buttons">
-            <a class="btn btn-whatsapp" href="https://wa.me/32472430321" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.373 4 15c0 2.386.7 4.61 1.912 6.48L4 29l7.72-1.876A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3zm0 21.6a9.55 9.55 0 0 1-4.87-1.34l-.35-.207-4.58 1.113 1.223-4.463-.228-.365A9.56 9.56 0 1 1 25.56 15a9.57 9.57 0 0 1-9.556 9.6zm5.26-7.17c-.288-.144-1.706-.842-1.97-.938-.264-.096-.456-.144-.648.144-.192.288-.744.938-.912 1.13-.168.192-.336.216-.624.072-.288-.144-1.216-.448-2.316-1.428-.856-.763-1.434-1.706-1.602-1.994-.168-.288-.018-.443.126-.587.13-.129.288-.336.432-.504.144-.168.192-.288.288-.48.096-.192.048-.36-.024-.504-.072-.144-.648-1.562-.888-2.14-.234-.562-.472-.486-.648-.495l-.552-.01c-.192 0-.504.072-.768.36-.264.288-1.008.984-1.008 2.4 0 1.416 1.032 2.784 1.176 2.976.144.192 2.03 3.098 4.918 4.344.687.297 1.223.474 1.641.606.689.219 1.316.188 1.812.114.553-.083 1.706-.697 1.946-1.37.24-.673.24-1.25.168-1.37-.072-.12-.264-.192-.552-.336z"/></svg>
-              <span data-i18n="whatsapp.cta">Discuter sur WhatsApp</span>
-            </a>
-            <a class="btn btn-call" href="tel:+32472430321">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg>
-              <span data-i18n="call.cta">Appeler</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.6L20.5 10l-6.6 1.9L12 18.5l-1.9-6.6L3.5 10l6.6-1.4Z"/><path d="M19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14 9l2.5 2.5"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10.5 4-2.1 7-5.9 7-10.5v-5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.1 2.1 0 0 1-3-3l8-8"/><path d="M13 4.5c2.8.3 5.2 2.4 6 5.2l-3.2 1-2.3-2.4-2.8 2.8-2.4-2.4L11.5 5c.4-.4 1-.6 1.5-.5Z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-13.5 15"/><path d="M5 19c2.5-6 6.5-9.5 11-11.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</defs></svg>
+<header id="header"><div class="wrap nav">
+<a class="logo" href="#top" aria-label="Altura &amp; Co"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 L52 54 H42 L32 28 L22 54 H12 Z" fill="#7fe3c3"/><path d="M24 42h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span><span>Altura <span style="color:#0b7f96">&amp; Co</span><small data-i18n="logoSub">Nettoyage · Bruxelles</small></span></a>
+<nav class="nav-links" aria-label="Navigation principale">
+<a href="#services" data-i18n="navServices">Services</a><a href="#process" data-i18n="navProcess">Comment ça marche</a><a href="#zone" data-i18n="navZone">Zone desservie</a><a href="#avis" data-i18n="navAvis">Avis</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+<div class="langs" role="group" aria-label="Langue / Taal / Language / Idioma">
+<button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="nl" aria-pressed="false">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
+<a class="btn btn-wa btn-nav" href="https://wa.me/32472347274" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span data-i18n="navCta">Devis gratuit</span></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+</div><nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+<a href="#services" data-i18n="navServices">Services</a><a href="#process" data-i18n="navProcess">Comment ça marche</a><a href="#zone" data-i18n="navZone">Zone desservie</a><a href="#avis" data-i18n="navAvis">Avis</a><a href="#contact" data-i18n="navContact">Contact</a></nav></header>
+<main id="main">
+<section class="hero" id="top"><div class="blob a"></div><div class="blob b"></div><div id="bubbles" aria-hidden="true"></div>
+<div class="wrap hero-grid"><div>
+<span class="eyebrow reveal in" data-i18n="heroBadge">Nettoyage à Bruxelles &amp; Halle</span>
+<h1 class="reveal in" data-i18n-html="heroTitle">Une maison propre est une <em>maison tranquille.</em></h1>
+<p class="lead reveal in" data-i18n="heroSub">Nettoyage résidentiel, bureaux, déménagements et grands nettoyages — une équipe soignée, un devis clair et une réponse rapide.</p>
+<div class="hero-ctas reveal in">
+<a class="btn btn-wa" href="https://wa.me/32472347274" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span data-i18n="heroCta1">Demander un devis sur WhatsApp</span></a>
+<a class="btn btn-ghost" href="#services"><span data-i18n="heroCta2">Découvrir nos services</span><svg><use href="#i-arrow"/></svg></a></div>
+<ul class="chips reveal in" id="heroChips"></ul>
+<div class="stats reveal in" id="stats"></div>
+</div>
+<div class="hero-visual reveal in"><div class="scene" id="scene">
+<div class="window" aria-hidden="true"><div class="pane sun"></div><div class="pane"></div><div class="pane"></div><div class="pane sun"></div></div>
+<div class="scene-row"><div class="mini-card"><b data-i18n="sceneTitle">Prêt à respirer ?</b><ul class="check-list" id="sceneList"></ul></div>
+<div class="mini-card"><b data-i18n="sceneCardTitle">Devis sans engagement</b><span data-i18n="sceneCardSub">Réponse rapide, prix clair avant de commencer.</span></div></div>
+</div>
+<div class="float-badge fb1"><span class="ic"><svg><use href="#i-spark"/></svg></span><span><b data-i18n="fb1t">Finition impeccable</b><span data-i18n="fb1s">Le souci du détail</span></span></div>
+<div class="float-badge fb2"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Bruxelles &amp; Halle</b><span data-i18n="fb2s">et principales villes belges</span></span></div>
+</div></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+<section id="services"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow" data-i18n="servicesBadge">Nos services</span>
+<h2 style="margin-top:18px" data-i18n-html="servicesTitle">Un nettoyage pour <em>chaque besoin</em></h2>
+<p class="lead" data-i18n="servicesSub">De l'entretien régulier au grand nettoyage après travaux, choisissez la formule qui vous convient.</p></div>
+<div class="services-grid" id="servicesGrid"></div></div></section>
+<section class="dark" id="process"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow" data-i18n="processBadge">Comment ça marche</span>
+<h2 style="margin-top:18px" data-i18n-html="processTitle">Simple, clair, <em>sans surprise</em></h2>
+<p class="lead" data-i18n="processSub">Quatre étapes, du premier message à la visite finale.</p></div>
+<div class="steps" id="stepsGrid"></div></div></section>
+<section id="zone"><div class="wrap zone-grid"><div class="reveal">
+<span class="eyebrow" data-i18n="zoneBadge">Zone desservie</span>
+<h2 style="margin-top:18px" data-i18n-html="zoneTitle">Présents dans les <em>principales villes belges</em></h2>
+<p class="lead" style="margin-top:16px" data-i18n="zoneSub">Basés à Bruxelles et Halle, nous intervenons aussi dans les grandes villes du pays. Votre ville n'est pas listée ? Demandez-nous.</p>
+<div class="cities" id="cities"></div></div>
+<div class="map-panel reveal" aria-hidden="true">
+<svg class="route" viewBox="0 0 600 400" preserveAspectRatio="none"><path d="M90 320 C 190 210, 250 300, 320 190 S 480 90, 530 130"/></svg>
+<div class="pin" style="left:15%;top:82%"><span class="dot"></span><b>Halle</b></div>
+<div class="pin" style="left:40%;top:62%;animation-delay:-1.4s"><span class="dot"></span><b>Bruxelles</b></div>
+<div class="pin" style="left:63%;top:40%;animation-delay:-2.6s"><span class="dot"></span><b>Gand</b></div>
+<div class="pin" style="left:87%;top:34%;animation-delay:-.8s"><span class="dot"></span><b>Anvers</b></div>
+</div></div></section>
+<section id="avis" style="background:linear-gradient(180deg,#fff,var(--bg))"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow" data-i18n="avisBadge">Avis clients</span>
+<h2 style="margin-top:18px" data-i18n-html="avisTitle">Ils respirent <em>déjà mieux</em></h2></div>
+<div class="avis-grid" id="avisGrid"></div></div></section>
+<section id="faq" style="padding-top:20px"><div class="wrap">
+<div class="sec-head reveal" style="text-align:center;margin-inline:auto"><span class="eyebrow">FAQ</span>
+<h2 style="margin-top:18px" data-i18n-html="faqTitle">Questions <em>fréquentes</em></h2></div>
+<div class="faq" id="faqList"></div></div></section>
+<section id="contact" style="padding-top:20px"><div class="wrap"><div class="quote reveal"><div>
+<span class="eyebrow" data-i18n="contactBadge">Contact</span>
+<h2 style="margin-top:18px" data-i18n="contactTitle">Planifions votre premier nettoyage</h2>
+<p class="lead" data-i18n="contactSub">Réponse rapide, avec un devis sans engagement.</p>
+<div class="contact-lines">
+<a href="https://wa.me/32472347274" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-chat"/></svg></span><span><small>WhatsApp</small>+32 472 34 72 74</span></a>
+<a href="tel:+32472347274"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small data-i18n="phoneLabel">Téléphone</small>+32 472 34 72 74</span></a>
+<a href="mailto:hello@alturaeco.com"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small>hello@alturaeco.com</span></a>
+</div></div>
+<form class="quote-form" id="quoteForm">
+<h3 data-i18n="formTitle">Devis express</h3><p data-i18n="formSub">Trois infos, et votre demande part directement sur WhatsApp.</p>
+<div class="field"><label for="fName" data-i18n="formName">Votre nom</label><input id="fName" name="name" autocomplete="name" required></div>
+<div class="field"><label for="fService" data-i18n="formService">Service souhaité</label><select id="fService" name="service" required></select></div>
+<div class="field"><label for="fCity" data-i18n="formCity">Ville</label><select id="fCity" name="city" required></select></div>
+<button class="btn btn-wa" type="submit"><svg><use href="#i-chat"/></svg><span data-i18n="formBtn">Envoyer via WhatsApp</span></button>
+<p class="form-note" data-i18n="formNote">Sans engagement — réponse rapide.</p>
+</form></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap footer-inner">
-    <div class="logo-lockup">
-      <svg class="logo-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M10 52 V26 H20 V52" fill="none" stroke="var(--accent-blue)" stroke-width="2.6"/>
-        <path d="M20 52 V14 H30 V52" fill="none" stroke="var(--accent-blue)" stroke-width="2.6"/>
-        <path d="M30 52 V22 H40 V52" fill="none" stroke="var(--accent-blue)" stroke-width="2.6"/>
-      </svg>
-      <span class="logo" style="color:var(--accent-blue);">ALTURA <span class="amp" style="color:#fff;">&amp;</span> CO</span>
-    </div>
-    <div class="footer-note" data-i18n="footer.note">© 2026 Altura &amp; Co — Services de nettoyage, Bruxelles &amp; Halle</div>
-  </div>
-  <div class="wrap footer-credit">
-    <span><span data-i18n="footer.credit">Site réalisé par</span> <strong>Hugor Rafael</strong></span>
-    <span class="dot">·</span>
-    <a href="tel:+556392589868">+55 63 9258-9868</a>
-  </div>
-</footer>
-
+<footer class="site"><div class="wrap">
+<div class="foot"><a class="logo" href="#top"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 L52 54 H42 L32 28 L22 54 H12 Z" fill="#7fe3c3"/><path d="M24 42h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span><span>Altura <span style="color:#9fe8d2">&amp; Co</span></span></a>
+<nav><a href="#services" data-i18n="navServices">Services</a><a href="#process" data-i18n="navProcess">Comment ça marche</a><a href="#zone" data-i18n="navZone">Zone desservie</a><a href="#avis" data-i18n="navAvis">Avis</a><a href="#contact" data-i18n="navContact">Contact</a></nav></div>
+<div class="foot-bottom"><span data-i18n="footerNote">© 2026 Altura &amp; Co — Services de nettoyage, Bruxelles &amp; Halle</span>
+<span><span data-i18n="footerCredit">Site réalisé par</span> <strong>Hugor Rafael</strong></span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/32472347274" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-chat"/></svg></a>
+<noscript><p style="padding:20px;text-align:center">Altura &amp; Co — +32 472 34 72 74 · hello@alturaeco.com</p></noscript>
 <script>
-const translations = {
-  fr: {
-    "nav.services": "Services", "nav.process": "Fonctionnement", "nav.coverage": "Zone couverte", "nav.contact": "Contact",
-    "hero.tagline": "Services de nettoyage",
-    "hero.title": "Une maison propre est une maison apaisée",
-    "hero.sub": "Une équipe soignée et fiable pour l'entretien de votre maison, bureau ou chantier — dans toute la Région de Bruxelles et à Halle.",
-    "hero.cta1": "Demander un devis", "hero.cta2": "Voir les services",
-    "hero.badge1": "Devis gratuit", "hero.badge2": "Équipe soignée", "hero.badge3": "Bruxelles et Halle",
-    "services.tag": "Services", "services.title": "Chaque lieu a sa propre routine de nettoyage",
-    "services.sub": "Un plan adapté pour les maisons, bureaux et chantiers — fréquence modifiable à tout moment.",
-    "services.s1.title": "Nettoyage de maisons", "services.s1.text": "Passages hebdomadaires, bimensuels ou ponctuels, avec la même équipe autant que possible.",
-    "services.s2.title": "Nettoyage de vitres", "services.s2.text": "Fenêtres, façades et vitrines, intérieur et extérieur, sans traces.",
-    "services.s3.title": "Nettoyage de bureaux", "services.s3.text": "Interventions en dehors des heures de bureau pour ne pas gêner votre équipe.",
-    "services.s4.title": "Rénovation de maisons", "services.s4.text": "Remise en état complète après travaux de rénovation, prête à être habitée.",
-    "services.s5.title": "Grand nettoyage après travaux", "services.s5.text": "Élimination des poussières fines, résidus de peinture et de colle avant la remise des clés.",
-    "services.s8.title": "Nettoyage après sinistre", "services.s8.text": "Remise en état après incendie, dégât des eaux ou inondation : suie, humidité, odeurs et résidus traités avec soin.",
-    "services.s6.title": "Rénovation", "services.s6.text": "Travaux de rénovation intérieure et extérieure, du gros œuvre à la finition, réalisés par des équipes de confiance.",
-    "services.s7.title": "Construction", "services.s7.text": "Petits et grands travaux de construction et de transformation, suivis de bout en bout.",
-    "process.tag": "Fonctionnement", "process.title": "De la demande à votre porte, en trois étapes",
-    "process.p1.title": "Vous décrivez le lieu", "process.p1.text": "Indiquez la surface, la fréquence souhaitée et toute demande particulière.",
-    "process.p2.title": "Nous fixons la date et l'équipe", "process.p2.text": "Vous recevez le devis et choisissez l'horaire qui vous convient.",
-    "process.p3.title": "L'équipe arrive et s'occupe du reste", "process.p3.text": "Produits et matériel inclus. Vous n'avez qu'à vérifier le résultat.",
-    "coverage.tag": "Zone couverte", "coverage.title": "Bruxelles et Halle, notre zone d'intervention",
-    "coverage.sub": "Vous êtes en dehors de cette zone ? Contactez-nous, nous étudions chaque demande.",
-    "city.1": "Bruxelles (toute la Région)", "city.2": "Halle",
-    "testi.tag": "Témoignages", "testi.title": "Ce que disent nos clients",
-    "testi.q1": "« La même équipe vient tous les jeudis depuis huit mois. Je n'ai plus rien à expliquer. »", "testi.a1": "Sophie M. — Ixelles, Bruxelles",
-    "testi.q2": "« Nous avons fait nettoyer tout le bureau et le devis est arrivé le jour même. »", "testi.a2": "Tom V. — Anvers",
-    "contact.title": "Planifions votre premier nettoyage", "contact.sub": "Réponse rapide, avec un devis sans engagement.",
-    "contact.vat": "N° TVA : 1029 425 564",
-    "whatsapp.text": "Écrivez-nous sur WhatsApp ou appelez-nous directement — comme vous préférez.", "whatsapp.cta": "Discuter sur WhatsApp", "call.cta": "Appeler",
-    "footer.note": "© 2026 Altura & Co — Services de nettoyage, Bruxelles & Halle",
-    "footer.credit": "Site réalisé par"
-  },
-  nl: {
-    "nav.services": "Diensten", "nav.process": "Hoe het werkt", "nav.coverage": "Dekking", "nav.contact": "Contact",
-    "hero.tagline": "Schoonmaakdiensten",
-    "hero.title": "Een schoon huis is een rustig huis",
-    "hero.sub": "Een zorgvuldig en betrouwbaar team voor het onderhoud van uw woning, kantoor of bouwwerf — in het hele Brussels Gewest en in Halle.",
-    "hero.cta1": "Offerte aanvragen", "hero.cta2": "Bekijk diensten",
-    "hero.badge1": "Gratis offerte", "hero.badge2": "Zorgvuldig team", "hero.badge3": "Brussel en Halle",
-    "services.tag": "Diensten", "services.title": "Elke ruimte heeft haar eigen schoonmaakritme",
-    "services.sub": "Een plan op maat voor woningen, kantoren en bouwwerven — frequentie op elk moment aan te passen.",
-    "services.s1.title": "Woningreiniging", "services.s1.text": "Wekelijkse, tweewekelijkse of eenmalige beurten, waar mogelijk met hetzelfde team.",
-    "services.s2.title": "Raamreiniging", "services.s2.text": "Ramen, gevels en etalages, van binnen en buiten, zonder strepen.",
-    "services.s3.title": "Kantoorreiniging", "services.s3.text": "Ingepland buiten kantooruren, zodat uw team nooit wordt gestoord.",
-    "services.s4.title": "Renovatiereiniging", "services.s4.text": "Volledige opknapbeurt na renovatiewerken, klaar om te bewonen.",
-    "services.s5.title": "Bouwreiniging", "services.s5.text": "Fijn stof, verf- en lijmresten verwijderd vóór de oplevering.",
-    "services.s8.title": "Reiniging na schade", "services.s8.text": "Herstel na brand, waterschade of overstroming: roet, vocht, geuren en residu's zorgvuldig verwijderd.",
-    "services.s6.title": "Renovatie", "services.s6.text": "Binnen- en buitenrenovaties, van ruwbouw tot afwerking, uitgevoerd door vertrouwde teams.",
-    "services.s7.title": "Bouwwerken", "services.s7.text": "Kleine en grote bouw- en verbouwingsprojecten, van begin tot eind opgevolgd.",
-    "process.tag": "Hoe het werkt", "process.title": "Van aanvraag tot voordeur, in drie stappen",
-    "process.p1.title": "U beschrijft de ruimte", "process.p1.text": "Geef de oppervlakte, gewenste frequentie en eventuele speciale wensen door.",
-    "process.p2.title": "Wij plannen datum en team", "process.p2.text": "U ontvangt de offerte en kiest het tijdstip dat u het beste uitkomt.",
-    "process.p3.title": "Het team komt en regelt de rest", "process.p3.text": "Producten en materiaal inbegrepen. U controleert alleen het resultaat.",
-    "coverage.tag": "Dekking", "coverage.title": "Brussel en Halle, ons werkgebied",
-    "coverage.sub": "Buiten dit gebied? Neem contact op, we bekijken elke aanvraag.",
-    "city.1": "Brussel (hele Gewest)", "city.2": "Halle",
-    "testi.tag": "Ervaringen", "testi.title": "Wat klanten zeggen",
-    "testi.q1": "“Hetzelfde duo komt al acht maanden elke donderdag. Ik hoef bijna niets meer uit te leggen.”", "testi.a1": "Sophie M. — Elsene, Brussel",
-    "testi.q2": "“We lieten het hele kantoor doen en de offerte kwam dezelfde dag nog binnen.”", "testi.a2": "Tom V. — Antwerpen",
-    "contact.title": "Plan uw eerste schoonmaakbeurt", "contact.sub": "Snel antwoord, met een vrijblijvende offerte.",
-    "contact.vat": "BTW-nr.: 1029 425 564",
-    "whatsapp.text": "Stuur ons een bericht op WhatsApp of bel ons rechtstreeks — wat u het beste uitkomt.", "whatsapp.cta": "Chat op WhatsApp", "call.cta": "Bellen",
-    "footer.note": "© 2026 Altura & Co — Schoonmaakdiensten, Brussel & Halle",
-    "footer.credit": "Website gemaakt door"
-  },
-  en: {
-    "nav.services": "Services", "nav.process": "How it works", "nav.coverage": "Coverage", "nav.contact": "Contact",
-    "hero.tagline": "Cleaning services",
-    "hero.title": "A clean home is a calmer home",
-    "hero.sub": "A careful, reliable team for your home, office or building site — across the whole Brussels Region and in Halle.",
-    "hero.cta1": "Get a quote", "hero.cta2": "See services",
-    "hero.badge1": "Free quote", "hero.badge2": "Careful team", "hero.badge3": "Brussels and Halle",
-    "services.tag": "Services", "services.title": "Every space has its own cleaning rhythm",
-    "services.sub": "A plan built for homes, offices and building sites — frequency adjustable at any time.",
-    "services.s1.title": "Home cleaning", "services.s1.text": "Weekly, biweekly or one-off visits, with the same team whenever possible.",
-    "services.s2.title": "Window cleaning", "services.s2.text": "Windows, façades and storefronts, inside and out, streak-free.",
-    "services.s3.title": "Office cleaning", "services.s3.text": "Scheduled outside business hours so your team is never interrupted.",
-    "services.s4.title": "Renovation cleaning", "services.s4.text": "A full clean after renovation work, ready to move back in.",
-    "services.s5.title": "Post-construction cleaning", "services.s5.text": "Fine dust, paint and glue residue removed before handover.",
-    "services.s8.title": "Post-disaster cleaning", "services.s8.text": "Restoration after fire, water damage or flooding: soot, moisture, odours and residue carefully removed.",
-    "services.s6.title": "Renovation", "services.s6.text": "Interior and exterior renovation work, from structural changes to finishing touches, handled by trusted teams.",
-    "services.s7.title": "Construction", "services.s7.text": "Small and large construction and remodeling projects, followed through from start to finish.",
-    "process.tag": "How it works", "process.title": "From request to doorstep, in three steps",
-    "process.p1.title": "You describe the space", "process.p1.text": "Tell us the size, how often you'd like us, and any special requests.",
-    "process.p2.title": "We set a date and a team", "process.p2.text": "You get a quote and pick the time slot that works for you.",
-    "process.p3.title": "The team arrives and handles the rest", "process.p3.text": "Products and equipment included. You just check the result.",
-    "coverage.tag": "Coverage", "coverage.title": "Brussels and Halle, our service area",
-    "coverage.sub": "Outside this area? Get in touch — we review every request.",
-    "city.1": "Brussels (entire Region)", "city.2": "Halle",
-    "testi.tag": "Testimonials", "testi.title": "What clients say",
-    "testi.q1": "“The same pair has come every Thursday for eight months. I barely need to explain anything anymore.”", "testi.a1": "Sophie M. — Ixelles, Brussels",
-    "testi.q2": "“We booked the whole office and the quote arrived the same day.”", "testi.a2": "Tom V. — Antwerp",
-    "contact.title": "Let's book your first cleaning", "contact.sub": "Quick reply, with a no-obligation quote.",
-    "contact.vat": "VAT No.: 1029 425 564",
-    "whatsapp.text": "Message us on WhatsApp or give us a call — whichever works best for you.", "whatsapp.cta": "Chat on WhatsApp", "call.cta": "Call us",
-    "footer.note": "© 2026 Altura & Co — Cleaning services, Brussels & Halle",
-    "footer.credit": "Website by"
-  },
-  pt: {
-    "nav.services": "Serviços", "nav.process": "Como funciona", "nav.coverage": "Cobertura", "nav.contact": "Contato",
-    "hero.tagline": "Serviços de limpeza",
-    "hero.title": "Uma casa limpa é uma casa em paz",
-    "hero.sub": "Uma equipe cuidadosa e confiável para cuidar da sua casa, escritório ou obra — em toda a Região de Bruxelas e em Halle.",
-    "hero.cta1": "Pedir orçamento", "hero.cta2": "Ver serviços",
-    "hero.badge1": "Orçamento gratuito", "hero.badge2": "Equipe cuidadosa", "hero.badge3": "Bruxelas e Halle",
-    "services.tag": "Serviços", "services.title": "Cada espaço tem sua própria rotina de limpeza",
-    "services.sub": "Um plano feito para casas, escritórios e obras — com frequência ajustável a qualquer momento.",
-    "services.s1.title": "Limpeza residencial", "services.s1.text": "Visitas semanais, quinzenais ou avulsas, com a mesma equipe sempre que possível.",
-    "services.s2.title": "Limpeza de vidros", "services.s2.text": "Janelas, fachadas e vitrines, por dentro e por fora, sem manchas.",
-    "services.s3.title": "Limpeza de escritórios", "services.s3.text": "Rotinas fora do horário comercial para não interromper o trabalho da sua equipe.",
-    "services.s4.title": "Limpeza pós-reforma", "services.s4.text": "Limpeza completa depois de obras de reforma, pronta para morar.",
-    "services.s5.title": "Grande limpeza pós-obra", "services.s5.text": "Remoção de poeira fina, resíduos de tinta e cola antes da entrega das chaves.",
-    "services.s8.title": "Limpeza pós-sinistro", "services.s8.text": "Recuperação após incêndio, infiltração ou enchente: fuligem, umidade, odores e resíduos removidos com cuidado.",
-    "services.s6.title": "Renovação", "services.s6.text": "Obras de renovação interna e externa, da estrutura ao acabamento, feitas por equipes de confiança.",
-    "services.s7.title": "Construção", "services.s7.text": "Pequenas e grandes obras de construção e reforma, acompanhadas do início ao fim.",
-    "process.tag": "Como funciona", "process.title": "Do pedido à porta, em três etapas",
-    "process.p1.title": "Você descreve o espaço", "process.p1.text": "Conte o tamanho do local, a frequência desejada e qualquer pedido especial.",
-    "process.p2.title": "Combinamos data e equipe", "process.p2.text": "Você recebe o orçamento e escolhe o horário que funciona para você.",
-    "process.p3.title": "A equipe chega e cuida do resto", "process.p3.text": "Produtos e equipamentos inclusos. Você só confere o resultado ao final.",
-    "coverage.tag": "Cobertura", "coverage.title": "Bruxelas e Halle, nossa área de atuação",
-    "coverage.sub": "Fora dessa área? Fale conosco, avaliamos cada pedido.",
-    "city.1": "Bruxelas (toda a Região)", "city.2": "Halle",
-    "testi.tag": "Depoimentos", "testi.title": "O que dizem os clientes",
-    "testi.q1": "“A mesma dupla vem toda quinta há oito meses. Não preciso nem explicar mais nada.”", "testi.a1": "Sophie M. — Ixelles, Bruxelles",
-    "testi.q2": "“Contratamos para o escritório todo e o orçamento chegou no mesmo dia.”", "testi.a2": "Tom V. — Antwerpen",
-    "contact.title": "Vamos marcar sua primeira limpeza", "contact.sub": "Resposta rápida, com orçamento sem compromisso.",
-    "contact.vat": "N.º de IVA: 1029 425 564",
-    "whatsapp.text": "Chame no WhatsApp ou ligue direto pra gente — do jeito que for melhor pra você.", "whatsapp.cta": "Falar no WhatsApp", "call.cta": "Ligar",
-    "footer.note": "© 2026 Altura & Co — Serviços de limpeza, Bruxelas & Halle",
-    "footer.credit": "Site feito por"
-  }
+const I={
+fr:{title:"Altura & Co — Services de nettoyage à Bruxelles & Halle",meta:"Altura & Co — nettoyage résidentiel, bureaux, déménagement, vitres et grands nettoyages à Bruxelles, Halle et dans les principales villes belges. Devis gratuit via WhatsApp.",skip:"Aller au contenu",logoSub:"Nettoyage · Bruxelles",navServices:"Services",navProcess:"Comment ça marche",navZone:"Zone desservie",navAvis:"Avis",navContact:"Contact",navCta:"Devis gratuit",heroBadge:"Nettoyage à Bruxelles & Halle",heroTitle:"Une maison propre est une <em>maison tranquille.</em>",heroSub:"Nettoyage résidentiel, bureaux, déménagements et grands nettoyages — une équipe soignée, un devis clair et une réponse rapide.",heroCta1:"Demander un devis sur WhatsApp",heroCta2:"Découvrir nos services",sceneTitle:"Prêt à respirer ?",sceneCardTitle:"Devis sans engagement",sceneCardSub:"Réponse rapide, prix clair avant de commencer.",fb1t:"Finition impeccable",fb1s:"Le souci du détail",fb2s:"et principales villes belges",servicesBadge:"Nos services",servicesTitle:"Un nettoyage pour <em>chaque besoin</em>",servicesSub:"De l'entretien régulier au grand nettoyage après travaux, choisissez la formule qui vous convient.",processBadge:"Comment ça marche",processTitle:"Simple, clair, <em>sans surprise</em>",processSub:"Quatre étapes, du premier message à la visite finale.",zoneBadge:"Zone desservie",zoneTitle:"Présents dans les <em>principales villes belges</em>",zoneSub:"Basés à Bruxelles et Halle, nous intervenons aussi dans les grandes villes du pays. Votre ville n'est pas listée ? Demandez-nous.",avisBadge:"Avis clients",avisTitle:"Ils respirent <em>déjà mieux</em>",faqTitle:"Questions <em>fréquentes</em>",contactBadge:"Contact",contactTitle:"Planifions votre premier nettoyage",contactSub:"Réponse rapide, avec un devis sans engagement.",phoneLabel:"Téléphone",formTitle:"Devis express",formSub:"Trois infos, et votre demande part directement sur WhatsApp.",formName:"Votre nom",formService:"Service souhaité",formCity:"Ville",formBtn:"Envoyer via WhatsApp",formNote:"Sans engagement — réponse rapide.",footerNote:"© 2026 Altura & Co — Services de nettoyage, Bruxelles & Halle",footerCredit:"Site réalisé par",cardGo:"Demander ce service",otherCity:"Autre ville",chips:["Devis gratuit et sans engagement","Réponse rapide","Bruxelles, Halle et grandes villes"],stats:[[8,"services proposés"],[7,"villes desservies"],[4,"langues parlées"]],sceneList:["Cuisine éclatante","Salle de bain impeccable","Vitres sans traces"],cities:["Bruxelles","Halle","Anvers","Gand","Liège","Charleroi","Bruges"],services:[["i-home","Nettoyage résidentiel","Entretien régulier ou ponctuel de votre maison ou appartement, pièce par pièce, avec soin."],["i-building","Bureaux & commerces","Des espaces de travail impeccables, avant ou après les heures d'ouverture."],["i-key","Déménagement & état des lieux","Un logement impeccable pour récupérer votre caution en toute sérénité."],["i-window","Vitres & vérandas","Des vitres éclatantes, sans traces, à l'intérieur comme à l'extérieur."],["i-shield","Après sinistre","Intervention soignée après dégât des eaux, incendie ou incident domestique."],["i-hammer","Après rénovation","Élimination des poussières et résidus de chantier : un espace prêt à habiter."],["i-spark","Grand nettoyage","Un nettoyage en profondeur, du sol au plafond, pour repartir à zéro."],["i-leaf","Immeubles & copropriétés","Parties communes, halls et escaliers entretenus régulièrement."]],steps:[["Contactez-nous","Par WhatsApp ou par email, décrivez votre besoin en quelques mots."],["Devis clair","Vous recevez un prix sans engagement, sans frais cachés."],["On nettoie","Notre équipe intervient à la date convenue, avec soin et discrétion."],["Vous respirez","Vous retrouvez un espace impeccable, prêt à vivre."]],avis:[["Un travail impeccable, du sol au plafond. Je recommande les yeux fermés.","Sophie M.","Bruxelles"],["Rapides, ponctuels et très soigneux. Mon appartement n'a jamais été aussi propre.","Tom V.","Anvers"],["Service impeccable après notre déménagement, caution récupérée sans souci.","Élise D.","Gand"]],faq:[["Comment obtenir un devis ?","Écrivez-nous sur WhatsApp ou par email en décrivant votre besoin : vous recevez un devis clair, sans engagement et sans frais cachés."],["Quelles zones desservez-vous ?","Nous sommes basés à Bruxelles et Halle et intervenons dans les principales villes belges : Anvers, Gand, Liège, Charleroi et Bruges. Votre ville n'est pas listée ? Demandez-nous."],["Quels services proposez-vous ?","Nettoyage résidentiel, bureaux et commerces, déménagement et état des lieux, vitres, après sinistre, après rénovation, grand nettoyage et immeubles en copropriété."]],wa:(n,s,c)=>"Bonjour Altura & Co, je suis "+n+". Je souhaite un devis pour : "+s+" à "+c+". Merci !"},
+nl:{title:"Altura & Co — Schoonmaakdiensten in Brussel & Halle",meta:"Altura & Co — woning-, kantoor- en verhuisschoonmaak, ramen en grote schoonmaak in Brussel, Halle en de belangrijkste Belgische steden. Gratis offerte via WhatsApp.",skip:"Naar de inhoud",logoSub:"Schoonmaak · Brussel",navServices:"Diensten",navProcess:"Hoe het werkt",navZone:"Werkgebied",navAvis:"Reviews",navContact:"Contact",navCta:"Gratis offerte",heroBadge:"Schoonmaak in Brussel & Halle",heroTitle:"Een schoon huis is een <em>rustig huis.</em>",heroSub:"Woning- en kantoorschoonmaak, verhuis- en grote schoonmaak — een zorgvuldig team, een duidelijke offerte en snel antwoord.",heroCta1:"Offerte aanvragen via WhatsApp",heroCta2:"Ontdek onze diensten",sceneTitle:"Klaar om te ademen?",sceneCardTitle:"Vrijblijvende offerte",sceneCardSub:"Snel antwoord, duidelijke prijs vóór we beginnen.",fb1t:"Onberispelijke afwerking",fb1s:"Oog voor detail",fb2s:"en belangrijkste Belgische steden",servicesBadge:"Onze diensten",servicesTitle:"Schoonmaak voor <em>elke behoefte</em>",servicesSub:"Van regelmatig onderhoud tot grote schoonmaak na werken: kies de formule die bij u past.",processBadge:"Hoe het werkt",processTitle:"Eenvoudig, duidelijk, <em>zonder verrassingen</em>",processSub:"Vier stappen, van het eerste bericht tot het eindresultaat.",zoneBadge:"Werkgebied",zoneTitle:"Aanwezig in de <em>belangrijkste Belgische steden</em>",zoneSub:"Vanuit Brussel en Halle werken we ook in de grote steden van het land. Staat uw stad er niet bij? Vraag het ons.",avisBadge:"Klantreviews",avisTitle:"Zij ademen <em>al beter</em>",faqTitle:"Veelgestelde <em>vragen</em>",contactBadge:"Contact",contactTitle:"Plan uw eerste schoonmaakbeurt",contactSub:"Snel antwoord, met een vrijblijvende offerte.",phoneLabel:"Telefoon",formTitle:"Snelle offerte",formSub:"Drie gegevens en uw aanvraag vertrekt rechtstreeks via WhatsApp.",formName:"Uw naam",formService:"Gewenste dienst",formCity:"Stad",formBtn:"Versturen via WhatsApp",formNote:"Vrijblijvend — snel antwoord.",footerNote:"© 2026 Altura & Co — Schoonmaakdiensten, Brussel & Halle",footerCredit:"Website gemaakt door",cardGo:"Deze dienst aanvragen",otherCity:"Andere stad",chips:["Gratis, vrijblijvende offerte","Snel antwoord","Brussel, Halle en grote steden"],stats:[[8,"diensten aangeboden"],[7,"steden bediend"],[4,"talen gesproken"]],sceneList:["Stralende keuken","Onberispelijke badkamer","Ramen zonder strepen"],cities:["Brussel","Halle","Antwerpen","Gent","Luik","Charleroi","Brugge"],services:[["i-home","Woningschoonmaak","Regelmatig of eenmalig onderhoud van uw huis of appartement, kamer per kamer, met zorg."],["i-building","Kantoren & winkels","Onberispelijke werkruimtes, vóór of na de openingsuren."],["i-key","Verhuizing & plaatsbeschrijving","Een onberispelijke woning om uw waarborg zorgeloos terug te krijgen."],["i-window","Ramen & veranda's","Stralende ramen zonder strepen, binnen en buiten."],["i-shield","Na schade","Zorgvuldige interventie na waterschade, brand of een huishoudelijk incident."],["i-hammer","Na renovatie","Verwijdering van stof en bouwresten: een ruimte klaar om te bewonen."],["i-spark","Grote schoonmaak","Een grondige schoonmaak, van vloer tot plafond, om opnieuw te beginnen."],["i-leaf","Gebouwen & mede-eigendom","Gemeenschappelijke delen, hallen en trappen regelmatig onderhouden."]],steps:[["Neem contact op","Via WhatsApp of e-mail beschrijft u uw behoefte in enkele woorden."],["Duidelijke offerte","U ontvangt een vrijblijvende prijs, zonder verborgen kosten."],["Wij maken schoon","Ons team komt op de afgesproken datum, zorgvuldig en discreet."],["U ademt weer","U krijgt een onberispelijke ruimte terug, klaar om te leven."]],avis:[["Onberispelijk werk, van vloer tot plafond. Ik raad hen blindelings aan.","Sophie M.","Brussel"],["Snel, stipt en heel zorgvuldig. Mijn appartement was nog nooit zo schoon.","Tom V.","Antwerpen"],["Onberispelijke service na onze verhuizing, waarborg zonder zorgen teruggekregen.","Élise D.","Gent"]],faq:[["Hoe krijg ik een offerte?","Schrijf ons via WhatsApp of e-mail en beschrijf uw behoefte: u ontvangt een duidelijke, vrijblijvende offerte zonder verborgen kosten."],["In welke zones werken jullie?","We zijn gevestigd in Brussel en Halle en werken in de belangrijkste Belgische steden: Antwerpen, Gent, Luik, Charleroi en Brugge. Staat uw stad er niet bij? Vraag het ons."],["Welke diensten bieden jullie aan?","Woningschoonmaak, kantoren en winkels, verhuizing en plaatsbeschrijving, ramen, na schade, na renovatie, grote schoonmaak en gebouwen in mede-eigendom."]],wa:(n,s,c)=>"Hallo Altura & Co, ik ben "+n+". Ik wil graag een offerte voor: "+s+" in "+c+". Bedankt!"},
+en:{title:"Altura & Co — Cleaning services in Brussels & Halle",meta:"Altura & Co — home, office, move-out and window cleaning and deep cleans in Brussels, Halle and Belgium's main cities. Free quote via WhatsApp.",skip:"Skip to content",logoSub:"Cleaning · Brussels",navServices:"Services",navProcess:"How it works",navZone:"Service area",navAvis:"Reviews",navContact:"Contact",navCta:"Free quote",heroBadge:"Cleaning in Brussels & Halle",heroTitle:"A clean home is a <em>calm home.</em>",heroSub:"Home cleaning, offices, move-outs and deep cleans — a careful team, a clear quote and a quick reply.",heroCta1:"Get a quote on WhatsApp",heroCta2:"Explore our services",sceneTitle:"Ready to breathe?",sceneCardTitle:"No-obligation quote",sceneCardSub:"Quick reply, clear price before we start.",fb1t:"Impeccable finish",fb1s:"Attention to detail",fb2s:"and Belgium's main cities",servicesBadge:"Our services",servicesTitle:"Cleaning for <em>every need</em>",servicesSub:"From regular upkeep to a deep clean after renovation, choose the option that suits you.",processBadge:"How it works",processTitle:"Simple, clear, <em>no surprises</em>",processSub:"Four steps, from the first message to the final result.",zoneBadge:"Service area",zoneTitle:"Present in Belgium's <em>main cities</em>",zoneSub:"Based in Brussels and Halle, we also work in the country's major cities. Your city not listed? Just ask us.",avisBadge:"Client reviews",avisTitle:"They already <em>breathe easier</em>",faqTitle:"Frequently asked <em>questions</em>",contactBadge:"Contact",contactTitle:"Let's book your first cleaning",contactSub:"Quick reply, with a no-obligation quote.",phoneLabel:"Phone",formTitle:"Express quote",formSub:"Three details, and your request goes straight to WhatsApp.",formName:"Your name",formService:"Service needed",formCity:"City",formBtn:"Send via WhatsApp",formNote:"No obligation — quick reply.",footerNote:"© 2026 Altura & Co — Cleaning services, Brussels & Halle",footerCredit:"Website by",cardGo:"Request this service",otherCity:"Another city",chips:["Free, no-obligation quote","Quick reply","Brussels, Halle & major cities"],stats:[[8,"services offered"],[7,"cities served"],[4,"languages spoken"]],sceneList:["Sparkling kitchen","Impeccable bathroom","Streak-free windows"],cities:["Brussels","Halle","Antwerp","Ghent","Liège","Charleroi","Bruges"],services:[["i-home","Home cleaning","Regular or one-off care for your house or flat, room by room, with attention."],["i-building","Offices & shops","Impeccable workspaces, before or after opening hours."],["i-key","Move-out & inventory","An impeccable home so you can recover your deposit with peace of mind."],["i-window","Windows & verandas","Sparkling, streak-free windows, inside and out."],["i-shield","After an incident","Careful intervention after water damage, fire or a household incident."],["i-hammer","After renovation","Dust and building residue removed: a space ready to live in."],["i-spark","Deep cleaning","A thorough clean, floor to ceiling, for a fresh start."],["i-leaf","Buildings & condominiums","Shared areas, halls and staircases maintained regularly."]],steps:[["Contact us","By WhatsApp or email, describe what you need in a few words."],["Clear quote","You receive a no-obligation price, with no hidden fees."],["We clean","Our team comes on the agreed date, carefully and discreetly."],["You breathe","You get back an impeccable space, ready to live in."]],avis:[["Impeccable work, from floor to ceiling. I recommend them with my eyes closed.","Sophie M.","Brussels"],["Fast, punctual and very careful. My flat has never been this clean.","Tom V.","Antwerp"],["Impeccable service after our move, deposit recovered without any hassle.","Élise D.","Ghent"]],faq:[["How do I get a quote?","Message us on WhatsApp or by email describing what you need: you will receive a clear, no-obligation quote with no hidden fees."],["Which areas do you cover?","We are based in Brussels and Halle and work in Belgium's main cities: Antwerp, Ghent, Liège, Charleroi and Bruges. Your city not listed? Just ask us."],["Which services do you offer?","Home cleaning, offices and shops, move-out and inventory, windows, after an incident, after renovation, deep cleaning and condominium buildings."]],wa:(n,s,c)=>"Hello Altura & Co, I am "+n+". I would like a quote for: "+s+" in "+c+". Thank you!"},
+pt:{title:"Altura & Co — Serviços de limpeza em Bruxelas e Halle",meta:"Altura & Co — limpeza residencial, escritórios, mudança, vidros e limpezas profundas em Bruxelas, Halle e nas principais cidades belgas. Orçamento gratuito pelo WhatsApp.",skip:"Ir para o conteúdo",logoSub:"Limpeza · Bruxelas",navServices:"Serviços",navProcess:"Como funciona",navZone:"Área atendida",navAvis:"Avaliações",navContact:"Contato",navCta:"Orçamento grátis",heroBadge:"Limpeza em Bruxelas e Halle",heroTitle:"Uma casa limpa é uma <em>casa tranquila.</em>",heroSub:"Limpeza residencial, escritórios, mudanças e limpezas profundas — equipe cuidadosa, orçamento claro e resposta rápida.",heroCta1:"Pedir orçamento no WhatsApp",heroCta2:"Conhecer os serviços",sceneTitle:"Pronto para respirar?",sceneCardTitle:"Orçamento sem compromisso",sceneCardSub:"Resposta rápida, preço claro antes de começar.",fb1t:"Acabamento impecável",fb1s:"Cuidado com cada detalhe",fb2s:"e principais cidades belgas",servicesBadge:"Nossos serviços",servicesTitle:"Limpeza para <em>cada necessidade</em>",servicesSub:"Da manutenção regular à limpeza profunda pós-obra, escolha a opção ideal para você.",processBadge:"Como funciona",processTitle:"Simples, claro, <em>sem surpresas</em>",processSub:"Quatro etapas, da primeira mensagem ao resultado final.",zoneBadge:"Área atendida",zoneTitle:"Presentes nas <em>principais cidades belgas</em>",zoneSub:"Com base em Bruxelas e Halle, também atendemos as grandes cidades do país. Sua cidade não está na lista? Pergunte para nós.",avisBadge:"Avaliações de clientes",avisTitle:"Eles já <em>respiram melhor</em>",faqTitle:"Perguntas <em>frequentes</em>",contactBadge:"Contato",contactTitle:"Vamos marcar sua primeira limpeza",contactSub:"Resposta rápida, com orçamento sem compromisso.",phoneLabel:"Telefone",formTitle:"Orçamento expresso",formSub:"Três informações e seu pedido vai direto para o WhatsApp.",formName:"Seu nome",formService:"Serviço desejado",formCity:"Cidade",formBtn:"Enviar pelo WhatsApp",formNote:"Sem compromisso — resposta rápida.",footerNote:"© 2026 Altura & Co — Serviços de limpeza, Bruxelas e Halle",footerCredit:"Site feito por",cardGo:"Pedir este serviço",otherCity:"Outra cidade",chips:["Orçamento gratuito e sem compromisso","Resposta rápida","Bruxelas, Halle e grandes cidades"],stats:[[8,"serviços oferecidos"],[7,"cidades atendidas"],[4,"idiomas falados"]],sceneList:["Cozinha brilhando","Banheiro impecável","Vidros sem marcas"],cities:["Bruxelas","Halle","Antuérpia","Gante","Liège","Charleroi","Bruges"],services:[["i-home","Limpeza residencial","Manutenção regular ou pontual da sua casa ou apartamento, cômodo por cômodo, com cuidado."],["i-building","Escritórios e comércios","Espaços de trabalho impecáveis, antes ou depois do horário de funcionamento."],["i-key","Mudança e vistoria","Um imóvel impecável para recuperar seu depósito com tranquilidade."],["i-window","Vidros e varandas","Vidros brilhando, sem marcas, por dentro e por fora."],["i-shield","Pós-sinistro","Intervenção cuidadosa após dano por água, incêndio ou incidente doméstico."],["i-hammer","Pós-reforma","Remoção de poeira e resíduos de obra: um espaço pronto para morar."],["i-spark","Limpeza profunda","Uma limpeza completa, do chão ao teto, para recomeçar do zero."],["i-leaf","Prédios e condomínios","Áreas comuns, halls e escadas mantidos regularmente."]],steps:[["Fale conosco","Pelo WhatsApp ou email, descreva sua necessidade em poucas palavras."],["Orçamento claro","Você recebe um preço sem compromisso, sem taxas escondidas."],["Nós limpamos","Nossa equipe vai na data combinada, com cuidado e discrição."],["Você respira","Você recebe de volta um espaço impecável, pronto para viver."]],avis:[["Trabalho impecável, do chão ao teto. Recomendo de olhos fechados.","Sophie M.","Bruxelas"],["Rápidos, pontuais e muito cuidadosos. Meu apartamento nunca esteve tão limpo.","Tom V.","Antuérpia"],["Serviço impecável após nossa mudança, depósito recuperado sem preocupação.","Élise D.","Gante"]],faq:[["Como peço um orçamento?","Escreva pelo WhatsApp ou email descrevendo sua necessidade: você recebe um orçamento claro, sem compromisso e sem taxas escondidas."],["Quais áreas vocês atendem?","Temos base em Bruxelas e Halle e atendemos as principais cidades belgas: Antuérpia, Gante, Liège, Charleroi e Bruges. Sua cidade não está na lista? Pergunte para nós."],["Quais serviços vocês oferecem?","Limpeza residencial, escritórios e comércios, mudança e vistoria, vidros, pós-sinistro, pós-reforma, limpeza profunda e prédios em condomínio."]],wa:(n,s,c)=>"Olá Altura & Co, sou "+n+". Quero um orçamento para: "+s+" em "+c+". Obrigado!"}
 };
-
-function setLanguage(lang){
-  const dict = translations[lang];
-  if(!dict) return;
-  const langTags = {fr:'fr-BE', nl:'nl-BE', en:'en', pt:'pt-BR'};
-  document.documentElement.lang = langTags[lang] || lang;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.getAttribute('data-i18n');
-    if(dict[key] !== undefined) el.innerHTML = dict[key];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
-    const key = el.getAttribute('data-i18n-placeholder');
-    if(dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
-  });
-  document.querySelectorAll('.lang-btn').forEach(btn=>{
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-  });
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+let lang="fr";
+function render(){
+ const t=I[lang];
+ document.documentElement.lang={fr:"fr-BE",nl:"nl-BE",en:"en",pt:"pt"}[lang];
+ document.title=t.title;
+ document.querySelector('meta[name="description"]').content=t.meta;
+ $$("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(v)el.textContent=v});
+ $$("[data-i18n-html]").forEach(el=>{const v=t[el.dataset.i18nHtml];if(v)el.innerHTML=v});
+ $$(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ $("#heroChips").innerHTML=t.chips.map(c=>"<li>"+icon("i-check")+c+"</li>").join("");
+ $("#stats").innerHTML=t.stats.map(s=>'<div class="stat"><b data-count="'+s[0]+'">0</b><span>'+s[1]+"</span></div>").join("");
+ $("#sceneList").innerHTML=t.sceneList.map(c=>"<li>"+icon("i-check")+c+"</li>").join("");
+ const items=[...t.services.map(s=>s[1]),...t.cities];
+ const seq=items.map(x=>"<span>"+x+" <i>✦</i></span>").join("");
+ $("#marquee").innerHTML=seq+seq;
+ $("#servicesGrid").innerHTML=t.services.map((s,i)=>'<article class="card reveal" style="--d:'+(i%4*.09)+'s"><span class="num">0'+(i+1)+'</span><div class="ic">'+icon(s[0])+'</div><h3>'+s[1]+"</h3><p>"+s[2]+'</p><a class="go" href="#contact" data-service="'+i+'">'+t.cardGo+icon("i-arrow")+"</a></article>").join("");
+ $("#stepsGrid").innerHTML=t.steps.map((s,i)=>'<article class="step reveal" style="--d:'+(i*.1)+'s"><div class="n">'+(i+1)+"</div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></article>").join("");
+ $("#cities").innerHTML=t.cities.map((c,i)=>'<span class="city'+(i<2?" main":"")+'">'+icon("i-pin")+c+"</span>").join("");
+ $("#avisGrid").innerHTML=t.avis.map((a,i)=>'<article class="avis reveal" style="--d:'+(i*.1)+'s"><span class="q" aria-hidden="true">&ldquo;</span><p>'+a[0]+'</p><footer><span class="avatar" aria-hidden="true">'+a[1][0]+"</span><span><b>"+a[1]+"</b><span>"+a[2]+"</span></span></footer></article>").join("");
+ $("#faqList").innerHTML=t.faq.map(f=>'<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">'+f[0]+icon("i-chev")+'</button><div class="faq-a"><p>'+f[1]+"</p></div></div>").join("");
+ $("#fService").innerHTML=t.services.map(s=>"<option>"+s[1]+"</option>").join("");
+ $("#fCity").innerHTML=[...t.cities,t.otherCity].map(c=>"<option>"+c+"</option>").join("");
+ bindDynamic();observeReveals();countStats();
 }
-
-document.querySelectorAll('.lang-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=> setLanguage(btn.getAttribute('data-lang')));
-});
-
-/* Cleaning illustrations: low-opacity decorations behind the content */
-const DECOS = [
-  ['.hero','person','left:-40px;bottom:-24px;width:340px'],
-  ['.hero','spray','right:5%;top:36px;width:150px;transform:rotate(14deg)'],
-  ['.hero','bucket','right:3%;bottom:40px;width:190px;transform:rotate(-6deg)'],
-  ['.hero','sparkle','left:46%;top:56px;width:34px'],
-  ['#services','sponge','right:2%;top:24px;width:170px;transform:rotate(10deg)'],
-  ['#services','squeegee','left:-30px;bottom:-10px;width:190px;transform:rotate(-18deg)'],
-  ['#services','bubble','right:8%;bottom:14px;width:90px'],
-  ['#processus','person','right:1%;bottom:40px;width:280px'],
-  ['#processus','spray','left:2%;top:70px;width:130px;transform:rotate(-10deg)'],
-  ['#zone','bucket','right:-20px;top:10px;width:170px;transform:rotate(8deg)'],
-  ['#zone','sparkle','left:3%;bottom:24px;width:40px'],
-  ['#avis','sponge','left:-30px;top:20px;width:170px;transform:rotate(-8deg)'],
-  ['#avis','squeegee','right:1%;bottom:0;width:150px;transform:rotate(16deg)'],
-  ['.contact-inner','spray','right:-10px;top:-10px;width:170px;transform:rotate(16deg)'],
-  ['.contact-inner','person','left:36%;bottom:-20px;width:230px']
-];
-DECOS.forEach(([sel,icon,css])=>{
-  const host = document.querySelector(sel);
-  if(!host) return;
-  const d = document.createElement('div');
-  d.className = 'deco';
-  d.style.cssText = css;
-  d.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-'+icon+'"/></svg>';
-  host.prepend(d);
-});
-
-function bubbles(sel,n){
-  const host = document.querySelector(sel);
-  if(!host) return;
-  for(let i=0;i<n;i++){
-    const b = document.createElement('span');
-    const s = 8 + Math.random()*34;
-    b.className = 'bubble';
-    b.style.cssText = 'width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;animation-duration:'+(10+Math.random()*10)+'s;animation-delay:-'+(Math.random()*14)+'s';
-    host.prepend(b);
-  }
+function bindDynamic(){
+ $$(".faq-q").forEach(btn=>btn.onclick=()=>{const item=btn.parentElement,body=item.querySelector(".faq-a"),open=item.classList.toggle("open");btn.setAttribute("aria-expanded",open);body.style.maxHeight=open?body.scrollHeight+"px":"0"});
+ $$("[data-service]").forEach(a=>a.onclick=()=>{$("#fService").selectedIndex=+a.dataset.service});
 }
-bubbles('.hero',16); bubbles('#processus',10); bubbles('.contact-inner',8);
-
-const ICONS = ['person','squeegee','spray','sponge','bucket','drop','hammer','bld'];
-document.querySelectorAll('.service').forEach((card,i)=>{
-  card.insertAdjacentHTML('afterbegin','<svg class="s-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-'+ICONS[i]+'"/></svg>');
-});
-
-setLanguage('fr');
+let io;
+function observeReveals(){
+ if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.14});
+ $$(".reveal:not(.in)").forEach(el=>io.observe(el));
+}
+function countStats(){
+ $$("[data-count]").forEach(el=>{const end=+el.dataset.count;let cur=0;const tick=()=>{cur++;el.textContent=cur;if(cur<end)setTimeout(tick,110)};tick()});
+}
+function setLang(l){if(!I[l])return;lang=l;try{localStorage.setItem("altura-lang",l)}catch(e){}render()}
+$$(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const saved=new URLSearchParams(location.search).get("lang")||(()=>{try{return localStorage.getItem("altura-lang")}catch(e){return null}})();
+setLang(I[saved]?saved:"fr");
+$("#quoteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#fName").value.trim();if(!n)return;const msg=I[lang].wa(n,$("#fService").value,$("#fCity").value);window.open("https://wa.me/32472347274?text="+encodeURIComponent(msg),"_blank","noopener")});
+const burger=$("#burger"),menu=$("#mobileMenu");
+burger.onclick=()=>{const open=menu.classList.toggle("open");burger.setAttribute("aria-expanded",open)};
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>{menu.classList.remove("open");burger.setAttribute("aria-expanded","false")});
+addEventListener("scroll",()=>{const y=scrollY; $("#header").classList.toggle("scrolled",y>24);const h=document.documentElement.scrollHeight-innerHeight; $("#progress").style.width=(h>0?y/h*100:0)+"%"},{passive:true});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$(".nav-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+["services","process","zone","avis","contact"].forEach(id=>{const el=document.getElementById(id);if(el)secIO.observe(el)});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduced){
+ const scene=$("#scene");
+ scene.addEventListener("pointermove",e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;scene.style.transform="rotateY("+x*9+"deg) rotateX("+(-y*9)+"deg)"});
+ scene.addEventListener("pointerleave",()=>scene.style.transform="");
+ const box=$("#bubbles");
+ for(let i=0;i<16;i++){const b=document.createElement("span");b.className="bubble";const s=10+Math.random()*44;b.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(Math.random()*97)+"%;bottom:"+(Math.random()*38)+"%;animation-duration:"+(7+Math.random()*8)+"s;animation-delay:-"+(Math.random()*9)+"s";box.appendChild(b)}
+}
 </script>
 </body>
 </html>
